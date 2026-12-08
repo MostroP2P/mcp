@@ -164,6 +164,7 @@ node's relays are the relay list it publishes.
 | `europe` | MostroEuropa | `da23a31d75572138ab8149911a04224812a34bda679caba7cb1824fdf7c592ec` |
 | `ecuador` | BitMaxis - Ecuador | `001bd4747d7d265edfe3bd3b7299886146ad850d51095fe77b763c32015685b9` |
 | `mexico` | Mostro México | `00003f6be51b51a1a0cf9c94232ab1bba1f5c1bfd5a0e8687e9647558536b791` |
+| `paraguay` | Mostro Paraguay | `5ec475cf67a53e2f4fb67731777ef99e69ee891b3a970dab2171d7a0903420b2` |
 
 - **Default.** With neither variable set, the server trades on Mostro Global
   with its relays.
