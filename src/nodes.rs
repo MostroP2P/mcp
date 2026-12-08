@@ -36,6 +36,8 @@ const NOS_LOL: &str = "wss://nos.lol";
 const KILOMBINO: &str = "wss://relay.kilombino.com";
 const LULUS_MX: &str = "wss://nostrmxn.lulus.com.mx";
 const BITMAXIS: &str = "wss://relay.bitmaxis.com";
+const DAMUS: &str = "wss://relay.damus.io";
+const PRIMAL: &str = "wss://relay.primal.net";
 
 pub const CATALOG: &[TrustedNode] = &[
     TrustedNode {
@@ -114,6 +116,13 @@ pub const CATALOG: &[TrustedNode] = &[
         region: "México",
         pubkey: "00003f6be51b51a1a0cf9c94232ab1bba1f5c1bfd5a0e8687e9647558536b791",
         relays: &[MOSTRO_RELAY, LULUS_MX, SHADOWBIP],
+    },
+    TrustedNode {
+        id: "paraguay",
+        name: "Mostro Paraguay",
+        region: "Paraguay",
+        pubkey: "5ec475cf67a53e2f4fb67731777ef99e69ee891b3a970dab2171d7a0903420b2",
+        relays: &[MOSTRO_RELAY, DAMUS, PRIMAL],
     },
 ];
 
@@ -261,7 +270,25 @@ mod tests {
                 "argentina",
                 "europe",
                 "ecuador",
-                "mexico"
+                "mexico",
+                "paraguay"
+            ]
+        );
+    }
+
+    #[test]
+    fn paraguay_uses_the_relays_it_publishes() {
+        let node = by_id("paraguay").unwrap();
+        assert_eq!(
+            node.pubkey,
+            "5ec475cf67a53e2f4fb67731777ef99e69ee891b3a970dab2171d7a0903420b2"
+        );
+        assert_eq!(
+            node.relays,
+            [
+                "wss://relay.mostro.network",
+                "wss://relay.damus.io",
+                "wss://relay.primal.net"
             ]
         );
     }
